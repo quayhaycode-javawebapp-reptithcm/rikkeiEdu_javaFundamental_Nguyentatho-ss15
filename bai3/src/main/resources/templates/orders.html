@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Order History</title>
+</head>
+<body>
+
+<h1>Order History</h1>
+
+<form action="/orders" method="get">
+
+    <input type="hidden" name="userId" value="1">
+
+    <select name="status">
+
+        <option value="ALL">ALL</option>
+
+        <option value="PROCESSING">
+            PROCESSING
+        </option>
+
+        <option value="DELIVERED">
+            DELIVERED
+        </option>
+
+        <option value="CANCELLED">
+            CANCELLED
+        </option>
+
+    </select>
+
+    <button type="submit">
+        Filter
+    </button>
+
+</form>
+
+<br>
+
+<table border="1">
+
+    <tr>
+
+        <th>ID</th>
+
+        <th>Product</th>
+
+        <th>Status</th>
+
+        <th>
+
+            <a th:href="@{/orders(
+                    sortBy='createdAt',
+                    direction=${direction == 'asc' ? 'desc' : 'asc'}
+                )}">
+                Created At
+            </a>
+
+        </th>
+
+        <th>
+
+            <a th:href="@{/orders(
+                    sortBy='totalPrice',
+                    direction=${direction == 'asc' ? 'desc' : 'asc'}
+                )}">
+                Total Price
+            </a>
+
+        </th>
+
+    </tr>
+
+    <tr th:each="order : ${orders}">
+
+        <td th:text="${order.id}"></td>
+
+        <td th:text="${order.productName}"></td>
+
+        <td th:text="${order.status}"></td>
+
+        <td th:text="${order.createdAt}"></td>
+
+        <td th:text="${order.totalPrice}"></td>
+
+    </tr>
+
+</table>
+
+<br>
+
+<div>
+
+    <span th:each="i : ${#numbers.sequence(0, totalPages - 1)}">
+
+        <a th:href="@{/orders(page=${i})}"
+           th:text="${i + 1}">
+        </a>
+
+    </span>
+
+</div>
+
+</body>
+</html>
